@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مختبر التوليد المجاني</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen p-4">
+
+  <div class="max-w-4xl mx-auto">
+    <!-- الرأس -->
+    <div class="text-center mb-8 pt-4">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">مختبر التوليد المجاني 🧪</h1>
+      <p class="text-gray-500">جرب مولدات وموديلات مختلفة ومجانية بالكامل</p>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        
+        <!-- وصف الصورة -->
+        <div class="md:col-span-12">
+          <label class="block text-sm font-bold text-gray-700 mb-1">وصف الصورة (Prompt)</label>
+          <input type="text" id="promptInput" placeholder="أكتب وصفاً دقيقاً (يفضل بالإنجليزية لنتائج أفضل)..." 
+            class="w-full p-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition"
+            value="Cyberpunk cat in neon city">
+        </div>
+
+        <!-- اختيار الموديل -->
+        <div class="md:col-span-6">
+          <label class="block text-sm font-bold text-gray-700 mb-1">الموديل (الخادم)</label>
+          <select id="modelSelect" class="w-full p-3 rounded-lg border border-gray-300 bg-white focus:border-blue-500 outline-none">
+            <option value="flux">Flux (جودة عالية - بطيء)</option>
+            <option value="turbo">Turbo (سريع جداً - جودة متوسطة)</option>
+            <option value="not-real">Photorealistic (واقعي)</option>
+            <option value="anime">Anime Style (انمي)</option>
+            <option value="3d-render">3D Render (ثلاثي الأبعاد)</option>
+          </select>
+        </div>
+
+        <!-- عدد الصور -->
+        <div class="md:col-span-3">
+          <label class="block text-sm font-bold text-gray-700 mb-1">العدد (1-8)</label>
+          <input type="number" id="countInput" min="1" max="8" value="2" 
+            class="w-full p-3 rounded-lg border border-gray-300 focus:border-blue-500 outline-none text-center font-bold">
+        </div>
+
+        <!-- زر التوليد -->
+        <div class="md:col-span-3">
+          <button id="generateBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow transition active:scale-95">
+            توليد 🚀
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- منطقة النتائج -->
+    <div id="statusMsg" class="text-center text-gray-500 mb-4 hidden">جاري الاتصال بالخادم...</div>
+    
+    <div id="imageGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <!-- الصور هنا -->
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
